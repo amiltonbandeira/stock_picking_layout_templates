@@ -2,7 +2,7 @@
 <odoo>
 
     <record id="paperformat_stockpickinglayouttemplates_custom" model="report.paperformat">
-        <field name="name">Purchase Layout Templates - Sem Cabeçalho Automático</field>
+        <field name="name">Stock Picking Layout Templates - Sem Cabeçalho Automático</field>
         <field name="default" eval="False"/>
         <field name="format">A4</field>
         <field name="orientation">Portrait</field>
@@ -38,4 +38,5 @@
         <field name="binding_model_id" ref="stock.model_stock_picking"/>
         <field name="binding_type">report</field>
     </record>
+
 </odoo>

@@ -67,7 +67,7 @@
                     </tr>
                 </table>
 
-                <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-top:20px; margin-bottom: 16px; font-size: 11px; border-top:1px solid #e0e0e0; border-bottom:1px solid #e0e0e0;">
+                <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-top:20px; margin-bottom: 16px; font-size: 11px;">
                     <tr>
                         <td style="width: 25%; word-wrap: break-word; overflow-wrap: anywhere; padding: 4px 0;">
                             <span style="font-weight: bold;" t-esc="'Emissão:' if is_pt else 'Issue Date:'"/><br/>
@@ -169,4 +169,3 @@
     </template>
 
 </odoo>
-
