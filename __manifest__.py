@@ -9,7 +9,11 @@
     'data': [
         'report/report_actions.xml',
         'report/report_lp_template.xml',
-        'report/report_picking_template.xml',
+        'report/report_picking_vossa_vr_template.xml',
+        'report/report_picking_guia_entrega_template.xml',
+        'report/report_picking_guia_devolucao_template.xml',
+        'report/report_picking_guia_remessa_template.xml',
+        'report/report_picking_vossa_vd_template.xml',
     ],
     'installable': True,
     'application': False,

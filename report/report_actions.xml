@@ -27,16 +27,78 @@
         <field name="binding_type">report</field>
     </record>
 
-    <record id="action_report_picking" model="ir.actions.report">
-        <field name="name">Guia de Entrega / Devolução / Remessa</field>
+    <record id="action_report_guia_entrega" model="ir.actions.report">
+        <field name="name">Guia de Entrega/ Delivery Guide</field>
         <field name="model">stock.picking</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">stock_picking_layout_templates.layout_picking</field>
-        <field name="report_file">stock_picking_layout_templates.layout_picking</field>
+        <field name="report_name">stock_picking_layout_templates.layout_picking_entrega</field>
+        <field name="report_file">stock_picking_layout_templates.layout_picking_entrega</field>
         <field name="paperformat_id" ref="stock_picking_layout_templates.paperformat_stockpickinglayouttemplates_custom"/>
-        <field name="print_report_name">'%s - %s' % (object.picking_type_id.name, object.name)</field>
+        <field name="print_report_name">'Guia de Entrega - %s' % (object.name)</field>
         <field name="binding_model_id" ref="stock.model_stock_picking"/>
         <field name="binding_type">report</field>
     </record>
+
+    <record id="action_report_guia_devolucao" model="ir.actions.report">
+        <field name="name">Guia de Devolução / Return Guide</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">stock_picking_layout_templates.layout_picking_devolucao</field>
+        <field name="report_file">stock_picking_layout_templates.layout_picking_devolucao</field>
+        <field name="paperformat_id" ref="stock_picking_layout_templates.paperformat_stockpickinglayouttemplates_custom"/>
+        <field name="print_report_name">'Guia de Devolução - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_guia_recebimento" model="ir.actions.report">
+        <field name="name">Guia de Recebimento/ Shipping Guide</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">stock_picking_layout_templates.layout_picking_recebimento</field>
+        <field name="report_file">stock_picking_layout_templates.layout_picking_recebimento</field>
+        <field name="paperformat_id" ref="stock_picking_layout_templates.paperformat_stockpickinglayouttemplates_custom"/>
+        <field name="print_report_name">'Guia de Recebimento - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_v_guia_entrega" model="ir.actions.report">
+        <field name="name">V/Guia de Entrega</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">stock_picking_layout_templates.layout_picking_ventrega</field>
+        <field name="report_file">stock_picking_layout_templates.layout_picking_ventrega</field>
+        <field name="paperformat_id" ref="stock_picking_layout_templates.paperformat_stockpickinglayouttemplates_custom"/>
+        <field name="print_report_name">'V-Guia de Entrega - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_v_guia_remessa" model="ir.actions.report">
+        <field name="name">V/Guia de Remessa</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">stock_picking_layout_templates.layout_picking_vremessa</field>
+        <field name="report_file">stock_picking_layout_templates.layout_picking_vremessa</field>
+        <field name="paperformat_id" ref="stock_picking_layout_templates.paperformat_stockpickinglayouttemplates_custom"/>
+        <field name="print_report_name">'V-Guia de Remessa - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_v_guia_recebimento" model="ir.actions.report">
+        <field name="name">V/Guia de Recebimento</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">stock_picking_layout_templates.layout_picking_vr</field>
+        <field name="report_file">stock_picking_layout_templates.layout_picking_vr</field>
+        <field name="paperformat_id" ref="stock_picking_layout_templates.paperformat_stockpickinglayouttemplates_custom"/>
+        <field name="print_report_name">'V-Guia de Recebimento - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
 
 </odoo>
