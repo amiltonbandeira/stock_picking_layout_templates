@@ -14,6 +14,7 @@
         'report/report_picking_guia_devolucao_template.xml',
         'report/report_picking_guia_remessa_template.xml',
         'report/report_picking_vossa_vd_template.xml',
+        'report/report_picking_vossa_ve_template.xml',
     ],
     'installable': True,
     'application': False,
