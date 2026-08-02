@@ -91,8 +91,8 @@
         <field name="name">V/Guia de Recebimento</field>
         <field name="model">stock.picking</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">stock_picking_layout_templates.layout_picking_vr</field>
-        <field name="report_file">stock_picking_layout_templates.layout_picking_vr</field>
+        <field name="report_name">stock_picking_layout_templates.layout_picking_vossa_guia_remessa</field>
+        <field name="report_file">stock_picking_layout_templates.layout_picking_vossa_guia_remessa</field>
         <field name="paperformat_id" ref="stock_picking_layout_templates.paperformat_stockpickinglayouttemplates_custom"/>
         <field name="print_report_name">'V-Guia de Recebimento - %s' % (object.name)</field>
         <field name="binding_model_id" ref="stock.model_stock_picking"/>

@@ -6,6 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="6e780a16-3857-4394-9f8b-b3d23598e0c1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/report_actions.xml" beforeDir="false" afterPath="$PROJECT_DIR$/report/report_actions.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/report_lp_template.xml" beforeDir="false" afterPath="$PROJECT_DIR$/report/report_lp_template.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/report_picking_vossa_vr_template.xml" beforeDir="false" afterPath="$PROJECT_DIR$/report/report_picking_vossa_vr_template.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
