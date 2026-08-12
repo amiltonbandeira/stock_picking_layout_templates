@@ -8,143 +8,144 @@
             <t t-set="company" t-value="doc.company_id"/>
 
             <div class="article table-borderless border-0 p-0 m-0" t-att-data-oe-model="doc and doc._name" t-att-data-oe-id="doc and doc.id">
-
-                <div class="border-0 m-0" style="border: none !important; margin-bottom:15px;">
-                    <table style="width: 100%; border-collapse: collapse;">
-                        <tr>
-                            <td style="width: 130px; vertical-align: middle; margin-bottom:2px;">
-                                <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 80px; max-width: 120px;"/>
-                            </td>
-                            <td style="vertical-align: middle; font-size: 12px; margin-bottom: 2px;">
-                                <div style="font-weight: bold; font-size: 15px;" t-field="company.name"/>
-                                <div>
-                                    <span t-if="company.street" t-field="company.street"/>
-                                    <span t-if="company.street2">, <t t-esc="company.street2"/></span>
-                                    <span t-if="company.city">, <t t-esc="company.city"/></span>
-                                    <span t-if="company.country_id">, <t t-esc="company.country_id.name"/></span>
-                                </div>
-                                <div t-if="company.email">
-                                    <a t-att-href="'mailto:%s' % company.email" style="color: #1155CC; text-decoration: underline;" t-field="company.email"/>
-                                </div>
-                                <div style="font-weight: bold; margin-top: 2px;">
-                                    <span t-esc="'NIF:' if is_pt else 'VAT:'"/> <span t-field="company.vat"/>
-                                </div>
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-
-                <div class="page">
-                    <div style="margin-bottom: 16px; margin-top:8px;">
-                        <span style="font-size: 11px; margin-left: 8px;"
-                              t-esc="'1ª via do documento - Original' if is_pt else '1st copy of the document - Original'"/>
-                    </div>
-                    <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 20px;">
-                        <tr>
-                            <td style="width: 55%; word-wrap: break-word; overflow-wrap: anywhere; vertical-align: top;">
-                                <div style="font-size: 20px; font-weight: bold;">
-                                    <span  t-esc="'Guia de entrega' if is_pt else 'Delivery Guide'"/>
-                                    <span t-esc="' ' + (doc.name or '')"/>
-                                </div>
-                            </td>
-
-                            <td style="width: 45%; word-wrap: break-word; overflow-wrap: anywhere; vertical-align: top; font-size: 11px; text-align: right;">
-                                <div style="font-weight: bold;" t-esc="'Endereço Entrega:' if is_pt else 'Delivery Address:'"/>
-                                <div t-field="doc.partner_id"
-                                     t-options="{'widget': 'contact', 'fields': ['name', 'address', 'vat'], 'no_marker': True}"
-                                     style="display: inline-block; text-align: right;"/>
-                            </td>
-                        </tr>
-                    </table>
-
-                    <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-top:20px; margin-bottom: 16px; font-size: 11px;">
-                        <tr>
-                            <td style="width: 25%; word-wrap: break-word; overflow-wrap: anywhere; padding: 4px 0;">
-                                <span style="font-weight: bold;" t-esc="'Emissão:' if is_pt else 'Issue Date:'"/><br/>
-                                <span t-esc="doc.date_deadline or doc.create_date" t-options="{'widget': 'date'}"/>
-                            </td>
-                            <td style="width: 25%; word-wrap: break-word; overflow-wrap: anywhere; padding: 4px 0;">
-                                <span style="font-weight: bold;" t-esc="'Data Agendada:' if is_pt else 'Scheduled Date:'"/><br/>
-                                <span t-field="doc.scheduled_date" t-options="{'widget': 'date'}"/>
-                            </td>
-                            <td style="width: 25%; word-wrap: break-word; overflow-wrap: anywhere; padding: 4px 0;">
-                                <span style="font-weight: bold;" t-esc="'Origem:' if is_pt else 'Source:'"/><br/>
-                                <span t-field="doc.origin"/>
-                            </td>
-                            <td style="width: 25%; word-wrap: break-word; overflow-wrap: anywhere; padding: 4px 0;">
-                                <span style="font-weight: bold;" t-esc="'Nº Cliente:' if is_pt else 'Customer No.:'"/><br/>
-                                <span t-field="doc.partner_id.ref"/>
-                            </td>
-                        </tr>
-                    </table>
-
-                    <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 11px; margin-top:12px;">
-                        <colgroup>
-                            <col style="width: 16%;"/>
-                            <col style="width: 22%;"/>
-                            <col style="width: 13%;"/>
-                            <col style="width: 11%;"/>
-                            <col style="width: 13%;"/>
-                            <col style="width: 8%;"/>
-                            <col style="width: 17%;"/>
-                        </colgroup>
-                        <thead>
-                            <tr style="border-bottom: 1px solid #333;">
-                                <th style="font-weight:bold; text-align:left; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Referência' if is_pt else 'Reference'"/>
-                                <th style="font-weight:bold; text-align:left; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Descrição' if is_pt else 'Description'"/>
-                                <th style="font-weight:bold; text-align:left; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Lote / N/ Série' if is_pt else 'Batch / Serial No.'"/>
-                                <th style="font-weight:bold; text-align:left; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Validade' if is_pt else 'Expiration'"/>
-                                <th style="font-weight:bold; text-align:left; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Localização' if is_pt else 'Location'"/>
-                                <th style="font-weight:bold; text-align:right; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Qtd.' if is_pt else 'Qty.'"/>
-                                <th style="font-weight:bold; text-align:left; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Código Barras' if is_pt else 'Barcode'"/>
+                <t t-foreach="range(int(doc.print_copies or 1))" t-as="copy_num">
+                    <div class="border-0 m-0" style="border: none !important; margin-bottom:15px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 130px; vertical-align: middle; margin-bottom:2px;">
+                                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 80px; max-width: 120px;"/>
+                                </td>
+                                <td style="vertical-align: middle; font-size: 12px; margin-bottom: 2px;">
+                                    <div style="font-weight: bold; font-size: 15px;" t-field="company.name"/>
+                                    <div>
+                                        <span t-if="company.street" t-field="company.street"/>
+                                        <span t-if="company.street2">, <t t-esc="company.street2"/></span>
+                                        <span t-if="company.city">, <t t-esc="company.city"/></span>
+                                        <span t-if="company.country_id">, <t t-esc="company.country_id.name"/></span>
+                                    </div>
+                                    <div t-if="company.email">
+                                        <a t-att-href="'mailto:%s' % company.email" style="color: #1155CC; text-decoration: underline;" t-field="company.email"/>
+                                    </div>
+                                    <div style="font-weight: bold; margin-top: 2px;">
+                                        <span t-esc="'NIF:' if is_pt else 'VAT:'"/> <span t-field="company.vat"/>
+                                    </div>
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            <t t-set="row_count" t-value="0"/>
-                            <t t-foreach="doc.move_line_ids" t-as="ml">
-                                <t t-set="row_count" t-value="row_count + 1"/>
-                                <tr t-att-style="'background-color: #EDEDED;' if row_count % 2 == 0 else ''">
-                                    <td style="padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="ml.product_id.default_code or ''"/>
-                                    <td style="padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-out="ml.product_id.name"/>
-                                    <td style="padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="ml.lot_id.name or ''"/>
-                                    <td style="padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;"
-                                        t-esc="'expiration_date' in ml._fields and ml.expiration_date or ''"
-                                        t-options="{'widget': 'date'}"/>
-                                    <td style="padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="ml.location_dest_id.complete_name or ''"/>
-                                    <td style="padding: 3px; text-align: right;" t-esc="ml.qty_done"/>
-                                    <td style="padding: 3px; text-align: center; overflow: hidden;">
-                                        <img t-if="ml.product_id.barcode" t-att-src="'/report/barcode/Code128/%s' % ml.product_id.barcode"
-                                             style="max-height: 20px; max-width: 100%; width: auto; object-fit: contain;"/>
-                                    </td>
-                                </tr>
-                            </t>
-                            <t t-foreach="range(35 - row_count if row_count &lt; 35 else 0)" t-as="i">
-                                <tr t-att-style="'background-color: #EDEDED;' if (row_count + i + 1) % 2 == 0 else ''">
-                                    <td style="padding: 3px;"/>
-                                    <td style="padding: 3px;"/>
-                                    <td style="padding: 3px;"/>
-                                    <td style="padding: 3px;"/>
-                                    <td style="padding: 3px;"/>
-                                    <td style="padding: 3px;"/>
-                                    <td style="padding: 3px;"/>
-                                </tr>
-                            </t>
-                        </tbody>
-                    </table>
+                        </table>
+                    </div>
 
-                </div>
-
-                <div class="footer" style="font-size:10px;">
-                    <div class="d-flex justify-content-between align-items-center" style="font-size:10px; border-top:1px solid #e0e0e0; padding-top: 4px;">
-                        <div>
-                            Processado por programa validado nº. XXXXXXXXXXXXXX
+                    <div class="page">
+                        <div style="margin-bottom: 16px; margin-top:8px;">
+                            <span style="font-size: 11px; margin-left: 8px;"
+                                  t-esc="str(copy_num + 1) + ('ª via do documento - ' + ('Original' if copy_num == 0 else 'Cópia') if is_pt else ('st' if copy_num == 0 else 'nd' if copy_num == 1 else 'rd' if copy_num == 2 else 'th') + ' copy of the document - ' + ('Original' if copy_num == 0 else 'Copy'))"/>
                         </div>
-                        <div>
-                            Página <span class="page"/> de <span class="topage"/>
+                        <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 20px;">
+                            <tr>
+                                <td style="width: 55%; word-wrap: break-word; overflow-wrap: anywhere; vertical-align: top;">
+                                    <div style="font-size: 20px; font-weight: bold;">
+                                        <span  t-esc="'Guia de entrega' if is_pt else 'Delivery Guide'"/>
+                                        <span t-esc="' ' + (doc.name or '')"/>
+                                    </div>
+                                </td>
+
+                                <td style="width: 45%; word-wrap: break-word; overflow-wrap: anywhere; vertical-align: top; font-size: 11px; text-align: right;">
+                                    <div style="font-weight: bold;" t-esc="'Endereço Entrega:' if is_pt else 'Delivery Address:'"/>
+                                    <div t-field="doc.partner_id"
+                                         t-options="{'widget': 'contact', 'fields': ['name', 'address', 'vat'], 'no_marker': True}"
+                                         style="display: inline-block; text-align: right;"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-top:20px; margin-bottom: 16px; font-size: 11px;">
+                            <tr>
+                                <td style="width: 25%; word-wrap: break-word; overflow-wrap: anywhere; padding: 4px 0;">
+                                    <span style="font-weight: bold;" t-esc="'Emissão:' if is_pt else 'Issue Date:'"/><br/>
+                                    <span t-esc="doc.date_deadline or doc.create_date" t-options="{'widget': 'date'}"/>
+                                </td>
+                                <td style="width: 25%; word-wrap: break-word; overflow-wrap: anywhere; padding: 4px 0;">
+                                    <span style="font-weight: bold;" t-esc="'Data Agendada:' if is_pt else 'Scheduled Date:'"/><br/>
+                                    <span t-field="doc.scheduled_date" t-options="{'widget': 'date'}"/>
+                                </td>
+                                <td style="width: 25%; word-wrap: break-word; overflow-wrap: anywhere; padding: 4px 0;">
+                                    <span style="font-weight: bold;" t-esc="'Origem:' if is_pt else 'Source:'"/><br/>
+                                    <span t-field="doc.origin"/>
+                                </td>
+                                <td style="width: 25%; word-wrap: break-word; overflow-wrap: anywhere; padding: 4px 0;">
+                                    <span style="font-weight: bold;" t-esc="'Nº Cliente:' if is_pt else 'Customer No.:'"/><br/>
+                                    <span t-field="doc.partner_id.ref"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 11px; margin-top:12px;">
+                            <colgroup>
+                                <col style="width: 16%;"/>
+                                <col style="width: 22%;"/>
+                                <col style="width: 13%;"/>
+                                <col style="width: 11%;"/>
+                                <col style="width: 13%;"/>
+                                <col style="width: 8%;"/>
+                                <col style="width: 17%;"/>
+                            </colgroup>
+                            <thead>
+                                <tr style="border-bottom: 1px solid #333;">
+                                    <th style="font-weight:bold; text-align:left; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Referência' if is_pt else 'Reference'"/>
+                                    <th style="font-weight:bold; text-align:left; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Descrição' if is_pt else 'Description'"/>
+                                    <th style="font-weight:bold; text-align:left; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Lote / N/ Série' if is_pt else 'Batch / Serial No.'"/>
+                                    <th style="font-weight:bold; text-align:left; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Validade' if is_pt else 'Expiration'"/>
+                                    <th style="font-weight:bold; text-align:left; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Localização' if is_pt else 'Location'"/>
+                                    <th style="font-weight:bold; text-align:right; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Qtd.' if is_pt else 'Qty.'"/>
+                                    <th style="font-weight:bold; text-align:left; padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="'Código Barras' if is_pt else 'Barcode'"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="row_count" t-value="0"/>
+                                <t t-foreach="doc.move_line_ids" t-as="ml">
+                                    <t t-set="row_count" t-value="row_count + 1"/>
+                                    <tr t-att-style="'background-color: #EDEDED;' if row_count % 2 == 0 else ''">
+                                        <td style="padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="ml.product_id.default_code or ''"/>
+                                        <td style="padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-out="ml.product_id.name"/>
+                                        <td style="padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="ml.lot_id.name or ''"/>
+                                        <td style="padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;"
+                                            t-esc="'expiration_date' in ml._fields and ml.expiration_date or ''"
+                                            t-options="{'widget': 'date'}"/>
+                                        <td style="padding: 3px; word-wrap: break-word; overflow-wrap: anywhere;" t-esc="ml.location_dest_id.complete_name or ''"/>
+                                        <td style="padding: 3px; text-align: right;" t-esc="ml.qty_done"/>
+                                        <td style="padding: 3px; text-align: center; overflow: hidden;">
+                                            <img t-if="ml.product_id.barcode" t-att-src="'/report/barcode/Code128/%s' % ml.product_id.barcode"
+                                                 style="max-height: 20px; max-width: 100%; width: auto; object-fit: contain;"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-foreach="range(35 - row_count if row_count &lt; 35 else 0)" t-as="i">
+                                    <tr t-att-style="'background-color: #EDEDED;' if (row_count + i + 1) % 2 == 0 else ''">
+                                        <td style="padding: 3px;"/>
+                                        <td style="padding: 3px;"/>
+                                        <td style="padding: 3px;"/>
+                                        <td style="padding: 3px;"/>
+                                        <td style="padding: 3px;"/>
+                                        <td style="padding: 3px;"/>
+                                        <td style="padding: 3px;"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <div class="footer" style="font-size:10px;">
+                        <div class="d-flex justify-content-between align-items-center" style="font-size:10px; border-top:1px solid #e0e0e0; padding-top: 4px;">
+                            <div>
+                                Processado por programa validado nº. XXXXXXXXXXXXXX
+                            </div>
+                            <div>
+                                Página <span class="page"/> de <span class="topage"/>
+                            </div>
                         </div>
                     </div>
-                </div>
-
+                    <p style="page-break-after: always;" t-if="copy_num + 1 &lt; int(doc.print_copies or 1)"/>
+                </t>
             </div>
         </t>
     </template>
